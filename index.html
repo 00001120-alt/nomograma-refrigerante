@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nomograma de Tuberías - R404A</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #06b6d4, #2563eb);
+      padding: 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #020617;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+    }
+    input, select {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    button {
+      margin-top: 25px;
+      background: #22c55e;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    .result {
+      margin-top: 25px;
+      background: #020617;
+      border: 1px solid #38bdf8;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  Nomograma Digital de Tuberías para Refrigerante R404A
+</header>
+
+<div class="container">
+
+  <h2>Datos de Entrada</h2>
+
+  <label>Capacidad de Refrigeración (TR):</label>
+  <input type="number" id="capacidad" step="0.01">
+
+  <label>Longitud Total de Tubería (m):</label>
+  <input type="number" id="longitud" step="0.1">
+
+  <label>Tipo de Línea:</label>
+  <select id="linea">
+    <option value="succion">Succión</option>
+    <option value="liquido">Líquido</option>
+  </select>
+
+  <label>Caída de Presión Permitida (kPa):</label>
+  <input type="number" id="caida" step="0.1">
+
+  <button onclick="calcular()">Calcular Calibre Mínimo</button>
+
+  <div class="result" id="resultado">
+    Ingrese los datos y presione calcular.
+  </div>
+
+</div>
+
+<footer>
+  Desarrollado para ingeniería de refrigeración | GitHub Pages
+</footer>
+
+<script>
+function calcular() {
+
+  const capacidad = parseFloat(document.getElementById("capacidad").value);
+  const longitud = parseFloat(document.getElementById("longitud").value);
+  const linea = document.getElementById("linea").value;
+  const caida = parseFloat(document.getElementById("caida").value);
+
+  if (isNaN(capacidad) || isNaN(longitud) || isNaN(caida)) {
+    document.getElementById("resultado").innerHTML = "⚠️ Complete todos los campos.";
+    return;
+  }
+
+  // Algoritmo simplificado de selección (modelo base)
+  let calibre = "";
+
+  if (linea === "succion") {
+    if (capacidad <= 2) calibre = "3/8\"";
+    else if (capacidad <= 5) calibre = "1/2\"";
+    else if (capacidad <= 10) calibre = "7/8\"";
+    else calibre = "1-1/8\"";
+  } else {
+    if (capacidad <= 3) calibre = "1/4\"";
+    else if (capacidad <= 7) calibre = "3/8\"";
+    else if (capacidad <= 15) calibre = "1/2\"";
+    else calibre = "5/8\"";
+  }
+
+  document.getElementById("resultado").innerHTML =
+    `<b>RESULTADO</b><br><br>
+     Capacidad: ${capacidad} TR<br>
+     Longitud: ${longitud} m<br>
+     Tipo de línea: ${linea}<br>
+     Caída permitida: ${caida} kPa<br><br>
+     ✅ <b>Calibre mínimo recomendado:</b> ${calibre}`;
+}
+</script>
+
+</body>
+</html>
